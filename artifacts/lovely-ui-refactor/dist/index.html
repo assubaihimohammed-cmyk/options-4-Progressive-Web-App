@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="الراجحي" />
+    <meta name="theme-color" content="#004FA3" />
+    <title>الراجحي - تحويل الأموال</title>
+    <meta name="description" content="تطبيق تحويل الأموال - مصرف الراجحي">
+    <meta name="author" content="الراجحي" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="الراجحي - تحويل الأموال">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="الراجحي - تحويل الأموال">
+    <meta property="og:description" content="تطبيق تحويل الأموال - مصرف الراجحي">
+    <meta name="twitter:description" content="تطبيق تحويل الأموال - مصرف الراجحي">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/icon-192.svg">
+    <link rel="manifest" href="/manifest.json">
+    <script type="module" crossorigin src="/assets/index-CzEvTLMh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-VcNdB7vH.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' })
+            .then(function (reg) {
+              // Force new SW to activate immediately without waiting for old tabs to close
+              reg.addEventListener('updatefound', function () {
+                var newWorker = reg.installing;
+                if (newWorker) {
+                  newWorker.addEventListener('statechange', function () {
+                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                      newWorker.postMessage({ type: 'SKIP_WAITING' });
+                    }
+                  });
+                }
+              });
+            })
+            .catch(function () {});
+
+          // Reload once when the new SW takes control so pages load from fresh cache
+          var refreshing = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!refreshing) {
+              refreshing = true;
+              window.location.reload();
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
